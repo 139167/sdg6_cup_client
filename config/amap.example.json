@@ -1,0 +1,9 @@
+{
+  "_comment": "Copy this file to config/amap.json (same folder) and paste your own AMap keys. config/amap.json is git-ignored and must never be committed. The two applications read it at startup; environment variables still override it.",
+  "_fields": {
+    "webServiceKey": "AMap Web Service key, used by the client BFF (/api/geocode) and by the analytics platform (/api/v1/geo/reverse). Server-side only.",
+    "webApiKey": "AMap JS API key, injected into the analytics dashboard map at http://localhost:4000. Browser-side; restrict it by domain in the AMap console."
+  },
+  "webServiceKey": "PASTE_YOUR_AMAP_WEB_SERVICE_KEY_HERE",
+  "webApiKey": "PASTE_YOUR_AMAP_JS_API_KEY_HERE"
+}

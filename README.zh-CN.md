@@ -148,7 +148,8 @@ BFF 是代理，不是第二个判级器：`evaluate.post.ts` 只把 `body.metri
 sdg6_cup_client/
 ├── README.md / README.zh-CN.md     英文 / 中文
 ├── LICENSE                         MIT，两位作者
-├── .gitignore
+├── .gitignore                      排除 config/amap.json、.env、各类缓存
+├── config/amap.example.json         高德 Key 模板；复制为 config/amap.json（已 gitignore）
 ├── API_DESIGN.md                   BLE GATT + REST 契约
 ├── ANALYTICS_DESIGN.md             大屏与 LLM 设计（设计阶段文档）
 ├── 项目总架构设计.md                三端架构说明
@@ -160,7 +161,7 @@ sdg6_cup_client/
 │   ├── types/                      reading.ts（GB 等级、载荷、采集聚合类型）
 │   ├── nuxt.config.ts              runtimeConfig、0.0.0.0:3000、Nitro node-server
 │   ├── package.json / package-lock.json / pnpm-lock.yaml
-│   ├── .env.example                后端、Pipeline、Demo 开关、高德 Key 占位
+│   ├── .env.example                后端、Pipeline、Demo 开关（高德 Key 见 config/）
 │   └── ecosystem.config.cjs        pm2 开发入口
 ├── part3-analytics-platform/       Nuxt 3.15.1 + Nitro 分析平台，端口 4000
 │   ├── pages/                      index.vue（高德大屏）
@@ -305,12 +306,12 @@ flowchart LR
 
 | 服务 | 变量 |
 |---|---|
-| `client` | `BACKEND_BASE_URL`（分析后端基址，示例 `http://localhost:4000/api/v1`）、`BACKEND_API_KEY`、`PIPELINE_BASE_URL`（默认 `http://localhost:8080`）、`NUXT_PUBLIC_DEMO_MODE`（`true`/`false`）、`NUXT_PUBLIC_AMAP_KEY`（占位 `YOUR_AMAP_KEY`；虽带 `NUXT_PUBLIC_` 前缀，实际由 BFF 在服务端读取） |
-| `part3-analytics-platform` | `PORT`（4000）、`NODE_ENV`、`DB_PATH`（`./data/analytics.sqlite`）、`DEFAULT_CITY`（`beijing`）、`ALLOW_SHORT_SAMPLES`（正式演示应保持 `false`）、`AMAP_KEY`、`AMAP_WEB_KEY`、`AMAP_REVERSE_URL`、`AMAP_TIMEOUT_MS`、`LLM_SERVICE_URL`（8090）、`LLM_TIMEOUT_MS`、`LLM_CACHE_TTL_HOURS`、`LSTM_SERVICE_URL`（8091）、`LSTM_TIMEOUT_MS` |
+| `client` | `BACKEND_BASE_URL`（分析后端基址，示例 `http://localhost:4000/api/v1`）、`BACKEND_API_KEY`、`PIPELINE_BASE_URL`（默认 `http://localhost:8080`）、`NUXT_PUBLIC_DEMO_MODE`（`true`/`false`）、`NUXT_PUBLIC_AMAP_KEY`（可选覆盖；高德 Key 常规来自 `config/amap.json` 的 `webServiceKey`，由 BFF 在服务端读取） |
+| `part3-analytics-platform` | `PORT`（4000）、`NODE_ENV`、`DB_PATH`（`./data/analytics.sqlite`）、`DEFAULT_CITY`（`beijing`）、`ALLOW_SHORT_SAMPLES`（正式演示应保持 `false`）、`AMAP_KEY` / `AMAP_WEB_KEY`（可选覆盖；常规来自 `config/amap.json` 的 `webServiceKey` / `webApiKey`）、`AMAP_REVERSE_URL`、`AMAP_TIMEOUT_MS`、`LLM_SERVICE_URL`（8090）、`LLM_TIMEOUT_MS`、`LLM_CACHE_TTL_HOURS`、`LSTM_SERVICE_URL`（8091）、`LSTM_TIMEOUT_MS` |
 | `Services/LLM` | `DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`（`https://api.xinyunai.net/v1`）、`MODEL`（`gpt-5.5`）、`MAX_TOKENS`（2048）、`TEMPERATURE`（0.6）、`REQUEST_TIMEOUT`（30 s）、`CACHE_TTL`（21600 s） |
 | `Services/LSTM` | `LSTM_DB_PATH`、`MODEL_DIR`、`SEQ_LEN`（8）、`MIN_TRAIN_POINTS`（20）、`TRAIN_EVERY_NEW_POINTS`（10）、`MAX_TRAIN_POINTS`（5000）、`RANDOM_KEEP_RATIO`（0.8）、`TRAIN_EPOCHS`（20）、`BATCH_SIZE`（64）、`ANOMALY_Z_THRESHOLD`（2.5）、`TREND_DEADBAND_RATIO`（0.01）、`DEEPSEEK_API_KEY`、`DEEPSEEK_BASE_URL`、`MODEL` |
 
-仓库里没有提交任何密钥：`client/.env.example` 中是 `NUXT_PUBLIC_AMAP_KEY=YOUR_AMAP_KEY`，曾经出现过的真实 Key 已不在当前树中。
+仓库里没有提交任何密钥：两个高德 Key 都放在 `config/amap.json`（已 gitignore），仓库里只有占位模板 `config/amap.example.json`。把它复制为 `config/amap.json` 并填入自己的 Key，客户端 BFF 与分析平台都会读取这个文件。曾经出现在 `client/.env.example` 里的真实 Key 已不在当前树中。
 
 ### 6.5 API 路由
 
@@ -350,6 +351,15 @@ cd sdg6_cup_client
 python3 -m venv .venv && source .venv/bin/activate
 pip install fastapi "uvicorn[standard]" joblib scikit-learn pandas numpy
 ```
+
+**0. 填入自己的高德 Key（可选；需要真实地址与在线地图时必填）。**
+
+```bash
+cp config/amap.example.json config/amap.json
+$EDITOR config/amap.json      # webServiceKey = Web 服务 Key，webApiKey = JS API Key
+```
+
+`config/amap.json` 已被 gitignore。不填时 BFF 返回 `未知区域`、大屏回退到散点视图，其余功能不受影响。环境变量（`NUXT_PUBLIC_AMAP_KEY`、`AMAP_KEY`、`AMAP_WEB_KEY`）仍可覆盖文件中的值。
 
 **1. 启动判级服务（端口 8080）。** 70 MB 的 joblib 模型已在仓库中，无需训练。
 
@@ -438,7 +448,7 @@ SHAP 命令还需要 `shap`、`matplotlib` 和 `seaborn`，它们不在快速开
 | `POST /reports` 返回 `llm_report` | `client/server/api/reports.post.ts`、`part3-analytics-platform/server/api/v1/reports.post.js` | ⚠️ 报告入库不调用 LLM；`llm_report` 由 `/api/v1/insights/generate` 单独生成 |
 | 历史页在 `/history` | `client/pages/history.vue` | ✅ 跳转到 `/#reports`；历史已合并进首页 |
 | 无硬件可用 Demo 模式 | `client/composables/useWqi.ts`、`NUXT_PUBLIC_DEMO_MODE` | ✅ 帧结构与 3 帧中位数与 BLE 一致 |
-| 仓库中没有真实高德 Key | `client/.env.example` | ✅ 占位 `YOUR_AMAP_KEY`；Key 由 `/api/geocode` 在服务端读取 |
+| 仓库中没有真实高德 Key | `config/amap.example.json`、`client/nuxt.config.ts`、`part3-analytics-platform/src/config.js` | ✅ 仓库里只有占位模板；`config/amap.json` 已 gitignore，启动时读取 |
 | `analytics.sqlite` 和 `pnpm-lock 2.yaml` 被跟踪 | git 索引 | ✅ 当前索引中已不跟踪；没有 SQLite 文件，也没有遗留的 `pnpm-lock 2.yaml` |
 
 ## 10. 数据与模型来源
@@ -487,8 +497,8 @@ SHAP 命令还需要 `shap`、`matplotlib` 和 `seaborn`，它们不在快速开
 
 - **Web Bluetooth 与 Web Serial 只在 Chromium 系浏览器、`localhost` 或 HTTPS 下可用。** 用普通 HTTP 部署到局域网，页面能打开，但连不上水杯。
 - 客户端开发服务监听 `0.0.0.0:3000`，分析平台监听 `0.0.0.0:4000`，Pipeline 监听 `0.0.0.0:8080`；浏览器只需要访问客户端，而客户端服务端必须能访问 Pipeline 和分析后端。
-- 大屏用 `AMAP_WEB_KEY`（或 `AMAP_KEY`）从 `webapi.amap.com` 加载高德 JS API；没有 Key 时显示 fallback 散点视图，不会直接崩。
-- 安全边界：后端 API Key 只在服务端（`BACKEND_API_KEY` 由 BFF 消费）；客户端 BFF 使用的高德 Web 服务 Key 只在服务端（`nuxt.config.ts` 的 `amapKey`）；大屏的 `AMAP_WEB_KEY` 是浏览器 Key，必须按域名限制；LLM Key 只放在由 `Services/LLM/.env.example` 复制出的 `.env`（已 gitignore）；没有密钥被提交。鉴权只有一个静态 `X-API-Key`；没有账号、限流，也没有本地服务之间的 TLS。不要把 4000 或 8080 直接暴露到公网。
+- 大屏用 `config/amap.json` 的 `webApiKey`（或 `AMAP_WEB_KEY` / `AMAP_KEY`）从 `webapi.amap.com` 加载高德 JS API；没有 Key 时显示 fallback 散点视图，不会直接崩。
+- 安全边界：后端 API Key 只在服务端（`BACKEND_API_KEY` 由 BFF 消费）；客户端 BFF 使用的高德 Web 服务 Key 只在服务端（`nuxt.config.ts` 的 `amapKey`，取自 `config/amap.json`）；大屏的 `AMAP_WEB_KEY` 是浏览器 Key，必须按域名限制；LLM Key 只放在由 `Services/LLM/.env.example` 复制出的 `.env`（已 gitignore）；没有密钥被提交。鉴权只有一个静态 `X-API-Key`；没有账号、限流，也没有本地服务之间的 TLS。不要把 4000 或 8080 直接暴露到公网。
 
 ## 12. 局限与后续工作
 

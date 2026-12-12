@@ -1,7 +1,28 @@
 import dotenv from 'dotenv';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 // Load .env from current working directory. In development, run commands from part3-analytics-platform/.
 dotenv.config();
+
+// 高德 Web 服务 Key 统一放在仓库根的 config/amap.json（已 gitignore），模板见 config/amap.example.json。
+function readAmapConfig() {
+  const candidates = [
+    resolve(process.cwd(), '../config/amap.json'),
+    resolve(process.cwd(), 'config/amap.json'),
+  ];
+  for (const file of candidates) {
+    if (!existsSync(file)) continue;
+    try {
+      return JSON.parse(readFileSync(file, 'utf8'));
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
+
+const amapConfig = readAmapConfig();
 
 function intEnv(name, fallback) {
   const raw = process.env[name];
@@ -23,7 +44,7 @@ export const config = {
   defaultCity: process.env.DEFAULT_CITY || 'beijing',
   allowShortSamples: boolEnv('ALLOW_SHORT_SAMPLES', false),
   amap: {
-    key: process.env.AMAP_KEY || '',
+    key: process.env.AMAP_KEY || amapConfig.webServiceKey || '',
     reverseUrl: process.env.AMAP_REVERSE_URL || 'https://restapi.amap.com/v3/geocode/regeo',
     timeoutMs: intEnv('AMAP_TIMEOUT_MS', 8000)
   },

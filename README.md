@@ -148,7 +148,8 @@ No field accuracy, detection range, latency or battery-life benchmark was run. T
 sdg6_cup_client/
 ├── README.md / README.zh-CN.md     English / Chinese
 ├── LICENSE                         MIT, both authors
-├── .gitignore
+├── .gitignore                      excludes config/amap.json, .env, caches
+├── config/amap.example.json        AMap key template; copy to config/amap.json (git-ignored)
 ├── API_DESIGN.md                   BLE GATT + REST contract
 ├── ANALYTICS_DESIGN.md             Dashboard and LLM design (design-stage document)
 ├── 项目总架构设计.md                Three-end architecture note
@@ -160,7 +161,7 @@ sdg6_cup_client/
 │   ├── types/                      reading.ts (GB grades, payloads, capture aggregate)
 │   ├── nuxt.config.ts              runtimeConfig, dev server 0.0.0.0:3000, Nitro node-server
 │   ├── package.json / package-lock.json / pnpm-lock.yaml
-│   ├── .env.example                backend, pipeline, demo mode, AMap placeholder
+│   ├── .env.example                backend, pipeline, demo mode (no AMap key: see config/)
 │   └── ecosystem.config.cjs        pm2 dev entry
 ├── part3-analytics-platform/       Nuxt 3.15.1 + Nitro analytics, port 4000
 │   ├── pages/                      index.vue (AMap dashboard)
@@ -305,12 +306,12 @@ The model is trained to predict these six ordered classes; `grade_index` is the 
 
 | Service | Variables |
 |---|---|
-| `client` | `BACKEND_BASE_URL` (analytics base, example `http://localhost:4000/api/v1`), `BACKEND_API_KEY`, `PIPELINE_BASE_URL` (default `http://localhost:8080`), `NUXT_PUBLIC_DEMO_MODE` (`true`/`false`), `NUXT_PUBLIC_AMAP_KEY` (placeholder `YOUR_AMAP_KEY`; read server-side by the BFF despite the `NUXT_PUBLIC_` prefix) |
-| `part3-analytics-platform` | `PORT` (4000), `NODE_ENV`, `DB_PATH` (`./data/analytics.sqlite`), `DEFAULT_CITY` (`beijing`), `ALLOW_SHORT_SAMPLES` (must stay `false` for a real demo), `AMAP_KEY`, `AMAP_WEB_KEY`, `AMAP_REVERSE_URL`, `AMAP_TIMEOUT_MS`, `LLM_SERVICE_URL` (8090), `LLM_TIMEOUT_MS`, `LLM_CACHE_TTL_HOURS`, `LSTM_SERVICE_URL` (8091), `LSTM_TIMEOUT_MS` |
+| `client` | `BACKEND_BASE_URL` (analytics base, example `http://localhost:4000/api/v1`), `BACKEND_API_KEY`, `PIPELINE_BASE_URL` (default `http://localhost:8080`), `NUXT_PUBLIC_DEMO_MODE` (`true`/`false`), `NUXT_PUBLIC_AMAP_KEY` (optional override; the key normally comes from `config/amap.json` → `webServiceKey`, read server-side by the BFF) |
+| `part3-analytics-platform` | `PORT` (4000), `NODE_ENV`, `DB_PATH` (`./data/analytics.sqlite`), `DEFAULT_CITY` (`beijing`), `ALLOW_SHORT_SAMPLES` (must stay `false` for a real demo), `AMAP_KEY` / `AMAP_WEB_KEY` (optional overrides; normally `config/amap.json` → `webServiceKey` / `webApiKey`), `AMAP_REVERSE_URL`, `AMAP_TIMEOUT_MS`, `LLM_SERVICE_URL` (8090), `LLM_TIMEOUT_MS`, `LLM_CACHE_TTL_HOURS`, `LSTM_SERVICE_URL` (8091), `LSTM_TIMEOUT_MS` |
 | `Services/LLM` | `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL` (`https://api.xinyunai.net/v1`), `MODEL` (`gpt-5.5`), `MAX_TOKENS` (2048), `TEMPERATURE` (0.6), `REQUEST_TIMEOUT` (30 s), `CACHE_TTL` (21600 s) |
 | `Services/LSTM` | `LSTM_DB_PATH`, `MODEL_DIR`, `SEQ_LEN` (8), `MIN_TRAIN_POINTS` (20), `TRAIN_EVERY_NEW_POINTS` (10), `MAX_TRAIN_POINTS` (5000), `RANDOM_KEEP_RATIO` (0.8), `TRAIN_EPOCHS` (20), `BATCH_SIZE` (64), `ANOMALY_Z_THRESHOLD` (2.5), `TREND_DEADBAND_RATIO` (0.01), `DEEPSEEK_API_KEY`, `DEEPSEEK_BASE_URL`, `MODEL` |
 
-No secret is committed: `client/.env.example` ships `NUXT_PUBLIC_AMAP_KEY=YOUR_AMAP_KEY`, and the real key that was once present is not in the current tree.
+No secret is committed: both AMap keys live in `config/amap.json`, which is git-ignored, and only the placeholder `config/amap.example.json` is tracked. Copy the template to `config/amap.json` and paste your own keys — the client BFF and the analytics platform both read that file. The real key that was once present in `client/.env.example` is not in the current tree.
 
 ### 6.5 API routes
 
@@ -350,6 +351,15 @@ cd sdg6_cup_client
 python3 -m venv .venv && source .venv/bin/activate
 pip install fastapi "uvicorn[standard]" joblib scikit-learn pandas numpy
 ```
+
+**0. Paste your AMap keys (optional, but needed for real addresses and the live map).**
+
+```bash
+cp config/amap.example.json config/amap.json
+$EDITOR config/amap.json      # webServiceKey = Web Service key, webApiKey = JS API key
+```
+
+`config/amap.json` is git-ignored. Without it the BFF returns `未知区域` and the dashboard falls back to its scatter view; nothing else breaks. Environment variables (`NUXT_PUBLIC_AMAP_KEY`, `AMAP_KEY`, `AMAP_WEB_KEY`) still override the file.
 
 **1. Start the grader (port 8080).** The 70 MB joblib model is tracked, so no training is needed.
 
@@ -438,7 +448,7 @@ The SHAP commands additionally need `shap`, `matplotlib` and `seaborn`; they are
 | `POST /reports` returns `llm_report` | `client/server/api/reports.post.ts`, `part3-analytics-platform/server/api/v1/reports.post.js` | ⚠️ Report insert does not call the LLM; `llm_report` is produced separately by `/api/v1/insights/generate` |
 | History page at `/history` | `client/pages/history.vue` | ✅ Redirects to `/#reports`; history is folded into the index page |
 | Demo mode without hardware | `client/composables/useWqi.ts`, `NUXT_PUBLIC_DEMO_MODE` | ✅ Same frame shape and same 3-frame median as BLE |
-| No real AMap key in the repo | `client/.env.example` | ✅ Placeholder `YOUR_AMAP_KEY`; the key is read server-side by `/api/geocode` |
+| No real AMap key in the repo | `config/amap.example.json`, `client/nuxt.config.ts`, `part3-analytics-platform/src/config.js` | ✅ Only a placeholder template is tracked; `config/amap.json` is git-ignored and read at startup |
 | `analytics.sqlite` and `pnpm-lock 2.yaml` tracked | Git index | ✅ Not tracked in the current index; no SQLite file and no stray `pnpm-lock 2.yaml` remains |
 
 ## 10. Data and model provenance
@@ -487,8 +497,8 @@ The firmware reads 21 ADC samples and takes the median of the sorted array, then
 
 - **Web Bluetooth and Web Serial work only in Chromium browsers, on `localhost` or HTTPS.** A plain-HTTP LAN deployment will connect to the page but not to the cup.
 - The client dev server listens on `0.0.0.0:3000`, the analytics platform on `0.0.0.0:4000`, the pipeline on `0.0.0.0:8080`; the browser only needs the client, while the client server must reach the pipeline and the analytics backend.
-- The dashboard loads the AMap JS API from `webapi.amap.com` with `AMAP_WEB_KEY` (or `AMAP_KEY`); without a key it renders the fallback scatter view rather than failing.
-- Security posture: the backend API key is server-side only (`BACKEND_API_KEY` consumed by the BFF); the AMap Web Service key used by the client BFF is server-side only (`amapKey` in `nuxt.config.ts`); the dashboard's `AMAP_WEB_KEY` is a browser key and must be restricted by domain; the LLM key lives in the gitignored `.env` created from `Services/LLM/.env.example`; no secret is committed. Authentication is a single static `X-API-Key`; there is no user account, rate limit or TLS between the local services. Do not expose port 4000 or 8080 directly to the internet without adding those.
+- The dashboard loads the AMap JS API from `webapi.amap.com` with `config/amap.json` → `webApiKey` (or `AMAP_WEB_KEY` / `AMAP_KEY`); without a key it renders the fallback scatter view rather than failing.
+- Security posture: the backend API key is server-side only (`BACKEND_API_KEY` consumed by the BFF); the AMap Web Service key used by the client BFF is server-side only (`amapKey` in `nuxt.config.ts`, read from `config/amap.json`); the dashboard's `AMAP_WEB_KEY` is a browser key and must be restricted by domain; the LLM key lives in the gitignored `.env` created from `Services/LLM/.env.example`; no secret is committed. Authentication is a single static `X-API-Key`; there is no user account, rate limit or TLS between the local services. Do not expose port 4000 or 8080 directly to the internet without adding those.
 
 ## 12. Limitations and future work
 
