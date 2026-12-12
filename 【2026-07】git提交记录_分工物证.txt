@@ -1,0 +1,98 @@
+AquaPulse水脉杯项目 git 提交记录（分工物证，2026.11.29导出）
+MMiter <mitermi2022@163.com> = 宓孝同（Miter）
+FQO3 <lihaozhe1117vip@126.com> = 李昊哲（硬件/仓库主）
+
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-26 03:50 | 啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊终改啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 20:11 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 19:54 | modify cup_ble.ino
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 19:54 | modify cup_ble.ino
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 15:23 | part3 web UI optimize
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 15:02 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 14:29 | add 架构设计..md
+MMiter <mitermi2022@163.com> | 2026-07-25 14:43 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+MMiter <mitermi2022@163.com> | 2026-07-25 14:41 | update description for db operations
+MMiter <mitermi2022@163.com> | 2026-07-25 14:37 | test database update
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 14:29 | add 架构设计..md
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 14:24 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 14:24 | P3 rewrite seed gen alg and improve inde.vue
+MMiter <mitermi2022@163.com> | 2026-07-25 13:58 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+MMiter <mitermi2022@163.com> | 2026-07-25 13:56 | update documentation for usage of nuxt stuff
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 11:39 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 11:38 | 数据集Excel版
+MMiter <mitermi2022@163.com> | 2026-07-25 11:38 | fix err
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-25 07:30 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 23:30 | rewrite with ESP32
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 23:30 | rewrite with ESP32
+MMiter <mitermi2022@163.com> | 2026-07-24 23:27 | update lstm analysis markdown rendor
+MMiter <mitermi2022@163.com> | 2026-07-24 21:57 | updated markdown render api utils
+MMiter <mitermi2022@163.com> | 2026-07-24 21:50 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+MMiter <mitermi2022@163.com> | 2026-07-24 21:49 | update ui with system
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 21:34 | add database clear script
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 21:25 | 增加点末端硬件参考程序
+MMiter <mitermi2022@163.com> | 2026-07-24 21:18 | update cluster(k-means) llm description utils
+MMiter <mitermi2022@163.com> | 2026-07-24 20:49 | impletment database cache empty function
+MMiter <mitermi2022@163.com> | 2026-07-24 16:21 | add point display util for data on map in analytics platform
+MMiter <mitermi2022@163.com> | 2026-07-24 15:29 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+MMiter <mitermi2022@163.com> | 2026-07-24 15:26 | create k-means algo utils for part3-analytics-platform used for data analysis usage
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 14:58 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 14:48 | add OctoCounts
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 14:48 | add OctoCounts
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 14:41 | 小改app.py启动命令说明，ignore排除__pycache__
+MMiter <mitermi2022@163.com> | 2026-07-24 14:22 | change to pnpm cfg files
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 13:54 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 13:51 | update gitignore to rm .nuxt and database files
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 13:51 | update gitignore to rm .nuxt and database files
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 02:45 | 逆天大调查了全部P3 import，解决了可爱的引用路径错误问题。添加.npmrc防止路径过长导致无法npm install。解决引用回环问题
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 02:14 | remove .nuxt and fixing P3 install err
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-24 00:48 | create part3-analytics-platform
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-23 19:45 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-23 19:44 | merge history to index and remake index's elements
+MMiter <mitermi2022@163.com> | 2026-07-23 19:41 | readme update
+MMiter <mitermi2022@163.com> | 2026-07-23 19:39 | fix request url from localhost to outer providers
+MMiter <mitermi2022@163.com> | 2026-07-23 19:38 | LSTM prediction and LLM request service api for client data is being added and merged into the Services folder
+MMiter <mitermi2022@163.com> | 2026-07-23 18:11 | fix llm service clear database request api
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-23 16:05 | rewrite with modern UI
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-23 11:33 | create part3-analytics-platform write API.mp
+MMiter <mitermi2022@163.com> | 2026-07-23 10:16 | readme updated
+MMiter <mitermi2022@163.com> | 2026-07-23 10:12 | updated LLM  service for water quality desctiption
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-23 00:48 | changed map API key dir
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 23:38 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 23:38 | hardware add wet test
+MMiter <mitermi2022@163.com> | 2026-07-22 22:58 | usable location detection and name fetching is added to the client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 21:24 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 21:23 | rewrite with bw16
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 21:22 | update APIdoc & geo API
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 19:40 | hardware rename structure Metrics -> SensorSample
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 18:51 | add bw16 board support
+MMiter <mitermi2022@163.com> | 2026-07-22 13:54 | update dataset
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 13:51 | change demo mode data stream
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 11:13 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 11:12 | update sensor demo mode and add CV alth
+MMiter <mitermi2022@163.com> | 2026-07-22 10:42 | change readme
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 09:41 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 09:41 | fix ratio
+MMiter <mitermi2022@163.com> | 2026-07-22 09:37 | fix problem train on dataset, set dataset ration to 8:2
+MMiter <mitermi2022@163.com> | 2026-07-22 09:15 | data and model update
+MMiter <mitermi2022@163.com> | 2026-07-22 08:51 | data update
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-22 08:50 | update discription of GB_Grades
+MMiter <mitermi2022@163.com> | 2026-07-21 23:41 | fix to meet download req
+MMiter <mitermi2022@163.com> | 2026-07-21 23:38 | fix to meet download filename req
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 21:36 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 21:33 | update many many fuking APIs and rename Python APIs form chinese
+MMiter <mitermi2022@163.com> | 2026-07-21 20:33 | updated data set
+MMiter <mitermi2022@163.com> | 2026-07-21 20:21 | update description md file
+MMiter <mitermi2022@163.com> | 2026-07-21 20:16 | updated method for indicating factors impacts on model by using shap analysis
+MMiter <mitermi2022@163.com> | 2026-07-21 19:57 | updated figure of model comparision used for paper composition
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 19:13 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 19:12 | edit evaluate
+MMiter <mitermi2022@163.com> | 2026-07-21 19:09 | added description file for using pipeline
+MMiter <mitermi2022@163.com> | 2026-07-21 19:07 | deep forest model train & evaluate & api services updated
+MMiter <mitermi2022@163.com> | 2026-07-21 18:49 | data update
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 18:44 | Merge branch 'main' of https://github.com/FQO3/sdg6_cup_client
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 18:37 | rewrite data pushing&pulling logic and add water quality line chart
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 18:37 | rewrite data pushing&pulling logic and add water quality line chart
+MMiter <mitermi2022@163.com> | 2026-07-21 17:16 | updated algo benchmark of topsis and entropy vs. random forest vs. logisticAT
+MMiter <mitermi2022@163.com> | 2026-07-21 16:13 | new data keep updated
+MMiter <mitermi2022@163.com> | 2026-07-21 15:43 | optimize error of fkn ":"
+MMiter <mitermi2022@163.com> | 2026-07-21 15:34 | updated math modeling unit for water quality justification
+FQO3 <lihaozhe1117vip@126.com> | 2026-07-21 15:10 | Initial commit
