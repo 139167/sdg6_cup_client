@@ -46,8 +46,8 @@ export default defineNuxtConfig({
     // ★ Water Quality Pipeline（随机森林 GB 等级预测，FastAPI 端口 8080）
     pipelineBaseUrl: process.env.PIPELINE_BASE_URL || 'http://localhost:8080',
     // 高德地图 Web 服务 Key：仅服务端(BFF)可读，用于逆地理编码 REST API，不下发浏览器
-    // 优先读 config/amap.json 的 webServiceKey，其次读环境变量 NUXT_PUBLIC_AMAP_KEY
-    amapKey: amapConfig.webServiceKey || process.env.NUXT_PUBLIC_AMAP_KEY,
+    // 环境变量 NUXT_PUBLIC_AMAP_KEY 优先（CI / 容器注入），否则读 config/amap.json 的 webServiceKey
+    amapKey: process.env.NUXT_PUBLIC_AMAP_KEY || amapConfig.webServiceKey,
     public: {
       // 客户端可见配置
       demoMode: process.env.NUXT_PUBLIC_DEMO_MODE === 'true',

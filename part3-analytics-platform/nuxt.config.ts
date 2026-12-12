@@ -44,7 +44,7 @@ export default defineNuxtConfig({
   css: [],
   runtimeConfig: {
     public: {
-      amapWebKey: amapConfig.webApiKey || process.env.AMAP_WEB_KEY || process.env.AMAP_KEY || ''
+      amapWebKey: process.env.AMAP_WEB_KEY || process.env.AMAP_KEY || amapConfig.webApiKey || ''
     }
   },
   nitro: {
